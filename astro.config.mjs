@@ -6,7 +6,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://example.com',
+	site: 'https://blog.seungpyo.workers.dev',
 	integrations: [mdx(), sitemap()],
 	// The post list lives on the home page; send the old list URL there.
 	redirects: {
