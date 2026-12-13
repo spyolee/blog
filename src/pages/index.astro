@@ -23,6 +23,15 @@ const posts = (await getCollection('blog')).sort(
 				margin: 0;
 				font-size: 1.1em;
 				color: rgb(var(--gray-dark));
+				/* If one sentence still has to wrap, break at spaces, not inside a word. */
+				word-break: keep-all;
+			}
+			.intro .sentence {
+				display: inline-block;
+			}
+			/* Gap between sentences; on the right so a wrapped sentence isn't indented. */
+			.intro .sentence:not(:last-child) {
+				margin-right: 0.3em;
 			}
 			.posts {
 				list-style: none;
@@ -65,7 +74,13 @@ const posts = (await getCollection('blog')).sort(
 			<section class="intro">
 				<!-- The header already shows the name; keep an h1 for screen readers only. -->
 				<h1 class="sr-only">{SITE_TITLE}</h1>
-				<p>{SITE_DESCRIPTION}</p>
+				<!-- Each sentence is an inline-block, so when the line is too narrow
+				     the whole sentence moves down instead of breaking mid-sentence. -->
+				<p>
+					{SITE_DESCRIPTION.split(/(?<=\.)\s+/).map((sentence) => (
+						<span class="sentence">{sentence}</span>
+					))}
+				</p>
 			</section>
 
 			{
