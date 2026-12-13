@@ -85,7 +85,7 @@ const posts = (await getCollection('blog')).sort(
 
 			{
 				posts.length === 0 ? (
-					<p class="empty">아직 글이 없습니다.</p>
+					<p class="empty">첫 글을 준비하고 있습니다.</p>
 				) : (
 					<ul class="posts">
 						{posts.map((post) => (
