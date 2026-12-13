@@ -1,6 +1,6 @@
 # blog
 
-Seungpyo Lee의 개인 블로그. [Astro](https://astro.build)로 만들고 Cloudflare Pages로 배포한다.
+Seungpyo Lee의 개인 블로그. [Astro](https://astro.build)로 만들고 Cloudflare Workers로 배포한다(https://seungpyo.dev).
 
 ## 글 쓰기
 
