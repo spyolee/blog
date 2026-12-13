@@ -34,11 +34,19 @@ body {
 	color: rgb(var(--gray-dark));
 	font-size: 20px;
 	line-height: 1.7;
+	/* Fill at least the screen so the footer sits at the bottom on short pages. */
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	min-height: 100dvh;
 }
 main {
+	/* Take up the leftover height, pushing the footer down. */
+	flex: 1 0 auto;
 	width: 720px;
 	max-width: calc(100% - 2em);
-	margin: auto;
+	/* Horizontal centering only; vertical auto margins would center main in the flex column. */
+	margin: 0 auto;
 	padding: 3em 1em;
 }
 h1,
