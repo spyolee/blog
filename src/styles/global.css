@@ -23,16 +23,18 @@
 		0 16px 32px rgba(0, 0, 0, 35%);
 }
 body {
-	font-family: var(--font-atkinson);
+	font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 	margin: 0;
 	padding: 0;
 	text-align: left;
 	background: var(--bg) linear-gradient(var(--gray-gradient)) no-repeat;
 	background-size: 100% 600px;
+	/* Break Korean lines between words, not in the middle of one. */
+	word-break: keep-all;
 	word-wrap: break-word;
 	overflow-wrap: break-word;
 	color: rgb(var(--gray-dark));
-	font-size: 20px;
+	font-size: 18px;
 	line-height: 1.7;
 	/* Fill at least the screen so the footer sits at the bottom on short pages. */
 	display: flex;
@@ -43,7 +45,7 @@ body {
 main {
 	/* Take up the leftover height, pushing the footer down. */
 	flex: 1 0 auto;
-	width: 720px;
+	width: 800px;
 	max-width: calc(100% - 2em);
 	/* Horizontal centering only; vertical auto margins would center main in the flex column. */
 	margin: 0 auto;
@@ -90,6 +92,20 @@ p {
 .prose p {
 	margin-bottom: 2em;
 }
+/* Space out top-level list items so each item and its sub-list read as one group. */
+.prose li + li {
+	margin-top: 0.25em;
+}
+.prose > ol > li + li,
+.prose > ul > li + li {
+	margin-top: 1em;
+}
+/* Indent a nested list only by the width of its bullet, so the bullet lines up
+   with the start of the parent item's text. */
+.prose li > ul,
+.prose li > ol {
+	padding-left: 0.75em;
+}
 textarea {
 	width: 100%;
 	font-size: 16px;
@@ -129,7 +145,7 @@ hr {
 }
 @media (max-width: 720px) {
 	body {
-		font-size: 18px;
+		font-size: 17px;
 	}
 	main {
 		padding: 1em;
