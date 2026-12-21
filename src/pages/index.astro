@@ -51,10 +51,6 @@ const posts = (await getCollection('blog')).sort(
 				color: rgb(var(--black));
 				transition: color 0.2s ease;
 			}
-			.posts .description {
-				margin: 0.25rem 0 0;
-				color: rgb(var(--gray-dark));
-			}
 			.posts .date {
 				margin: 0;
 				font-size: 0.85em;
@@ -95,7 +91,6 @@ const posts = (await getCollection('blog')).sort(
 										<FormattedDate date={post.data.pubDate} />
 									</p>
 									<h2 class="title">{post.data.title}</h2>
-									<p class="description">{post.data.description}</p>
 								</a>
 							</li>
 						))}
