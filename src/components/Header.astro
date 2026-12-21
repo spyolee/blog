@@ -26,7 +26,10 @@ import { SITE_TITLE } from '../consts';
 	h2 a.active {
 		text-decoration: none;
 	}
+	/* Same 800px column as the page text, so the name starts where the text does. */
 	nav {
+		max-width: 800px;
+		margin: 0 auto;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
@@ -34,7 +37,8 @@ import { SITE_TITLE } from '../consts';
 	nav a {
 		/* inline-block so the padding counts toward the header height (about 72px). */
 		display: inline-block;
-		padding: 22px 0.5em;
+		/* No side padding, so the name starts exactly at the column edge. */
+		padding: 22px 0;
 		color: rgb(var(--black));
 		border-bottom: 4px solid transparent;
 		text-decoration: none;

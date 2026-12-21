@@ -100,11 +100,17 @@ p {
 .prose > ul > li + li {
 	margin-top: 1em;
 }
+/* Top-level lists start at the text edge: the padding only makes room for
+   the number or bullet, so the marker lines up with headings and paragraphs. */
+.prose > ol,
+.prose > ul {
+	padding-left: 1.1em;
+}
 /* Indent a nested list only by the width of its bullet, so the bullet lines up
    with the start of the parent item's text. */
 .prose li > ul,
 .prose li > ol {
-	padding-left: 0.75em;
+	padding-left: 1.1em;
 }
 textarea {
 	width: 100%;
