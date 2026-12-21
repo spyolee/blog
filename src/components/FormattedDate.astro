@@ -1,15 +1,20 @@
 ---
 interface Props {
 	date: Date;
+	/** Leave out the year, e.g. when it repeats the year of a date shown next to it. */
+	omitYear?: boolean;
 }
 
-const { date } = Astro.props;
+const { date, omitYear = false } = Astro.props;
 ---
 
 <time datetime={date.toISOString()}>
-	{date.toLocaleDateString('en-us', {
-		year: 'numeric',
-		month: 'short',
+	{date.toLocaleDateString('ko-KR', {
+		year: omitYear ? undefined : 'numeric',
+		month: 'long',
 		day: 'numeric',
+		// Frontmatter dates like '2026-12-21' are parsed as UTC midnight;
+		// format them in UTC too so the day never shifts with the build machine's time zone.
+		timeZone: 'UTC',
 	})}
 </time>

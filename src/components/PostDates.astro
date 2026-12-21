@@ -1,0 +1,24 @@
+---
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+	pubDate: Date;
+	updatedDate?: Date;
+}
+
+const { pubDate, updatedDate } = Astro.props;
+---
+
+<FormattedDate date={pubDate} /> 작성
+{
+	updatedDate && (
+		<>
+			,{' '}
+			<FormattedDate
+				date={updatedDate}
+				omitYear={updatedDate.getUTCFullYear() === pubDate.getUTCFullYear()}
+			/>{' '}
+			수정
+		</>
+	)
+}
